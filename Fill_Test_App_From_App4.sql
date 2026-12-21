@@ -1,1 +1,1 @@
-http://localhost:82/0/ServiceModel/ProcessEngineService.svc/UsrFinApplication_RetryEuronetDebitCard/Execute?ApplicationIdParameter=<ID>
+BANKS answered with status 1400: BEFORE INSERT INTO CC_REQ TABLE, CARD REQUEST TYPE = 0, ORA-01400: cannot insert NULL into ("BANKSYS"."CC_REQ"."MOTH_NAME")
