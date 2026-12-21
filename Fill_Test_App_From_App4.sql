@@ -1,5 +1,1 @@
-UPDATE "AppForm" a
-   SET "UsrPassportExpiryDate" = (now() + interval '5 years')::date, "ModifiedOn" = now() AT TIME ZONE 'UTC'
-  FROM "FinApplication" f
- WHERE a."FinApplicationId" = f."Id" AND a."ParentAppFormId" IS NULL
-   AND split_part(f."Number", ' /', 1) = '8';
+BANKS customer creation failed on 21/12/2026 15:38 (Live): BANKS answered with status -16: SPECIAL ID TYPE IS NOT DEFINED IN TEXT TABLE 1575 --16 TYPE_OF_ID -16 (dbAppErr 1) Use Retry BANKS customer creation when the cause is fixed.
