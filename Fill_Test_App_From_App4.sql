@@ -1,9 +1,18 @@
-UPDATE "SysSettingsValue" v
-   SET "TextValue" = 'ChannelId=499;CcReqType=0;IdTypeNational=1;IdTypePassport=4;AnnRevenue=0;SolcBy=;EmbossMax=26'
-  FROM "SysSettings" s
- WHERE v."SysSettingsId" = s."Id" AND s."Code" = 'UsrCcs11Defaults';
+Good, all the settings on the customer server are correct now.
 
-UPDATE "SysSettingsValue" v
-   SET "BooleanValue" = false
-  FROM "SysSettings" s
- WHERE v."SysSettingsId" = s."Id" AND s."Code" = 'UsrFusionManualDecisionEnabled';
+Next:
+1. Run iisreset so Creatio picks up the new values.
+2. Log in, then open the Euronet retry link for app 3:
+   http://localhost:82/0/ServiceModel/ProcessEngineService.svc/UsrFinApplication_RetryEuronetDebitCard/Execute?ApplicationIdParameter=128591d6-a125-46d2-9ee4-557a4af3f25c
+3. Wait a few seconds, then run:
+SELECT "Number", "UsrEuronetCardRequestRef", "UsrEuronetCardError", "UsrEuronetCardComment", "ModifiedOn"
+FROM "FinApplication" WHERE split_part("Number",' /',1) = '3';
+
+Expected:
+- UsrEuronetCardRequestRef is filled with Euronet's id.
+- UsrEuronetCardError is empty.
+- The comment and ModifiedOn show today's time.
+
+The BANKS card step should start next, and then the Debit Card Ready task.
+
+Paste me the result. If it fails, also paste the Euronet request body from the integration log.
