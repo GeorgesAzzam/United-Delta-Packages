@@ -1,7 +1,5 @@
-SELECT f."Number",
-       (SELECT "Name" FROM "Country" WHERE "Id" = a."CitizenshipId") AS citizenship,
-       a."UsrCivilIdNumber", a."UsrCivilIdExpiryDate"::date,
-       a."UsrPassportNumber", a."UsrPassportExpiryDate"::date
-FROM "FinApplication" f
-JOIN "AppForm" a ON a."FinApplicationId" = f."Id" AND a."ParentAppFormId" IS NULL
-WHERE split_part(f."Number", ' /', 1) = '8';
+UPDATE "AppForm" a
+   SET "UsrPassportExpiryDate" = (now() + interval '5 years')::date, "ModifiedOn" = now() AT TIME ZONE 'UTC'
+  FROM "FinApplication" f
+ WHERE a."FinApplicationId" = f."Id" AND a."ParentAppFormId" IS NULL
+   AND split_part(f."Number", ' /', 1) = '8';
