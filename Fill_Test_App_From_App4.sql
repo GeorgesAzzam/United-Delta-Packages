@@ -16,3 +16,6 @@ Expected:
 The BANKS card step should start next, and then the Debit Card Ready task.
 
 Paste me the result. If it fails, also paste the Euronet request body from the integration log.
+
+
+   "3 / Checking account"	"256"	false	"Debit card requested in Euronet on 21/12/2026 14:54 (Live) for account 4469100012517000, request id 256. Full request and response: RTB integration log."
