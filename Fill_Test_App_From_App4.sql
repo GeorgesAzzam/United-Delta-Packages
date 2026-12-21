@@ -1,4 +1,4 @@
-<soapenv:Envelope xmlns:soapenv=""http://schemas.xmlsoap.org/soap/envelope/"" xmlns:ban=""http://com/icsfs/banks/ws/BanksMiddleware_PE04MCIB0.wsdl"" xmlns:typ=""http://com/icsfs/banks/ws/BanksMiddleware_PE04MCIB0.wsdl/types/"">
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope" xmlns:ban="http://com/icsfs/banks/ws/BanksMiddleware_PE04MCIB0.wsdl" xmlns:typ="http://com/icsfs/banks/ws/BanksMiddleware_PE04MCIB0.wsdl/types">
   <soapenv:Header/>
   <soapenv:Body>
     <ban:e04mcia2>
@@ -114,3 +114,14 @@
     </ban:e04mcia2>
   </soapenv:Body>
 </soapenv:Envelope>
+
+
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+    <env:Header/>
+    <env:Body>
+        <env:Fault>
+            <faultcode>env:VersionMismatch</faultcode>
+            <faultstring>unable to locate Envelope in namespace http://schemas.xmlsoap.org/soap/envelope/.  Root element is "http://schemas.xmlsoap.org/soap/envelope" in namespace "Envelope"</faultstring>
+        </env:Fault>
+    </env:Body>
+</env:Envelope>
