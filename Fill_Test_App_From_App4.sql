@@ -77,3 +77,103 @@ Then:
 - Before Send: change <inpChannelRefNum_inout> to a new value, e.g. CRM-MCIA2-TEST-001.
 
 Brewed for 7s · done 3:02 PM
+
+
+
+"2026-12-21 12:29:49.333416"	"BANKS risk score"	"mock://banks/e04css10"	"<soapenv:Envelope xmlns:soapenv=""http://schemas.xmlsoap.org/soap/envelope/"" xmlns:ban=""http://com/icsfs/banks/ws/BanksMiddleware_PE04CSS20.wsdl"" xmlns:typ=""http://com/icsfs/banks/ws/BanksMiddleware_PE04CSS20.wsdl/types/"">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <ban:e04css10>
+      <inpCustType>NON RTB</inpCustType>
+      <inpBraCode>301</inpBraCode>
+      <inpCusNum/>
+      <inpAcctOpenDate>21/12/2026</inpAcctOpenDate>
+      <inpNationality>368</inpNationality>
+      <inpIdType>4</inpIdType>
+      <inpIdNumber>43536789</inpIdNumber>
+      <inpResiType>N</inpResiType>
+      <inpCouOfResi>12</inpCouOfResi>
+      <inpCity>2101</inpCity>
+      <inpStreet>STREET 64</inpStreet>
+      <inpTypeOfDep>20</inpTypeOfDep>
+      <inpBenefOwnName>tg wegs</inpBenefOwnName>
+      <inpBenefOwnNationality>368</inpBenefOwnNationality>
+      <inpBenefOwnCouOfResi>12</inpBenefOwnCouOfResi>
+      <inpProxyFlag>Y</inpProxyFlag>
+      <inpProxyName>ewg</inpProxyName>
+      <inpProxyNationality>16</inpProxyNationality>
+      <inpProxyPepFlag>2</inpProxyPepFlag>
+      <inpExpMonthCreditAmt>1500000</inpExpMonthCreditAmt>
+      <inpExpMonthCreditNum>12</inpExpMonthCreditNum>
+      <inpPepFlag>Y</inpPepFlag>
+      <inpNonFtfOpenFlag>N</inpNonFtfOpenFlag>
+      <inpSafeDepBoxFlag>N</inpSafeDepBoxFlag>
+      <inpPrepaidCardFlag>N</inpPrepaidCardFlag>
+      <inpTellId>700</inpTellId>
+      <inpZipCode>0</inpZipCode>
+      <inpSecNationalityPassport>0</inpSecNationalityPassport>
+      <inpEtda>0</inpEtda>
+      <inpTnde>0</inpTnde>
+      <inpFirstNameAr>حسن</inpFirstNameAr>
+      <inpSecNameAr>علي</inpSecNameAr>
+      <inpThirdNameAr>كريم</inpThirdNameAr>
+      <inpLastNameAr>كريم</inpLastNameAr>
+      <inpFirstNameEng>TG</inpFirstNameEng>
+      <inpSecNameEng/>
+      <inpThirdNameEng/>
+      <inpLastNameEng>WEGS</inpLastNameEng>
+      <inpSecNationalityFlag>N</inpSecNationalityFlag>
+      <inpSecNationalityId>0</inpSecNationalityId>
+      <inpGender>1</inpGender>
+      <inpBirthDate>05/08/1969</inpBirthDate>
+      <inpCountryOfBirth>368</inpCountryOfBirth>
+      <inpProfession>8</inpProfession>
+      <inpMonthlyIncome>0</inpMonthlyIncome>
+      <inpProxyCouOfResi>16</inpProxyCouOfResi>
+      <inpExtraData_inout/>
+      <outCusNum_out>0</outCusNum_out>
+      <outNationalId_out>0</outNationalId_out>
+      <outFinalRisk_out>0</outFinalRisk_out>
+      <outFinalRiskLongText_out>0</outFinalRiskLongText_out>
+      <outFinalRiskShortText_out>0</outFinalRiskShortText_out>
+      <outManualRisk_out>0</outManualRisk_out>
+      <outManualRiskLongText_out>0</outManualRiskLongText_out>
+      <outManualRiskShortText_out>0</outManualRiskShortText_out>
+      <reqLanInd_inout>1</reqLanInd_inout>
+      <inpChannelId_inout>499</inpChannelId_inout>
+      <inpChannelRefNum_inout>CRM-CSS10-20261221122949307</inpChannelRefNum_inout>
+      <outMsgTxt_out>0</outMsgTxt_out>
+      <outStatus_out>0</outStatus_out>
+      <outReqId_out>0</outReqId_out>
+      <outProcName_out>0</outProcName_out>
+      <outDetInfo_out>0</outDetInfo_out>
+    </ban:e04css10>
+  </soapenv:Body>
+</soapenv:Envelope>"
+"2026-12-21 12:29:45.158831"	"Fusion screening"	"http://10.0.67.2/FusionAPI/api/RTB/ProspectCustomers/AddAndSearch_V3"	"{
+  ""Customers"": [
+    {
+      ""Customer_No"": ""CRM-APP-8"",
+      ""Customer_Name"": ""tg wegs"",
+      ""Customer_branch"": ""301"",
+      ""Customer_DOB"": ""1969-08-05"",
+      ""Customer_Identifier"": ""43536789"",
+      ""Customer_ID_Type"": ""Passport"",
+      ""Customer_Type"": ""Individual"",
+      ""Customer_Nat"": ""IQ"",
+      ""Customer_NameSource"": ""Main"",
+      ""Customer_miscInfo"": ""135 - Current Account"",
+      ""Ongoing"": true,
+      ""Profession"": [],
+      ""Countries"": [],
+      ""Customer_Gender"": ""M""
+    }
+  ],
+  ""Entity"": ""Extended"",
+  ""Threshold"": 80,
+  ""returnResult"": true,
+  ""MainCustomerId"": ""CRM-APP-8"",
+  ""SourceInfo"": ""Creatio customer onboarding"",
+  ""WithRisk"": false,
+  ""WithRiskDetails"": false
+}"
