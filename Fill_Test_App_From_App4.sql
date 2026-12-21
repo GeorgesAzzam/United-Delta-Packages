@@ -53,3 +53,27 @@ WHERE s."Code" = 'UsrIcsBaseUrl';
 3. Send both results to RTB with your email. The -16 response for type 4 next to the working type 1 shows them exactly what to fix.
 
 If Postman gets an HTML page or a timeout instead of a SOAP answer, paste it to me. That would mean the URL or network path differs from what Creatio uses.
+
+
+
+
+SELECT "CreatedOn", "UsrApiName", "UsrUrl", "UsrRequestBody", "UsrResponseBody"
+FROM "UsrRTBIntegrationLog"
+WHERE "UsrApiName" ILIKE '%create customer%'
+  AND split_part("UsrRecordNumber", ' /', 1) = '8'
+ORDER BY "CreatedOn" DESC
+LIMIT 1;
+
+If that's still empty, drop the API name filter. The newest app 8 row was the customer creation:
+SELECT "CreatedOn", "UsrApiName", "UsrUrl", "UsrRequestBody", "UsrResponseBody"
+FROM "UsrRTBIntegrationLog"
+WHERE split_part("UsrRecordNumber", ' /', 1) = '8'
+ORDER BY "CreatedOn" DESC
+LIMIT 3;
+
+Then:
+- UsrUrl: paste into Postman as the URL.
+- UsrRequestBody: open the cell in pgAdmin's viewer and copy the whole XML into Postman (Body → raw → XML).
+- Before Send: change <inpChannelRefNum_inout> to a new value, e.g. CRM-MCIA2-TEST-001.
+
+Brewed for 7s · done 3:02 PM
