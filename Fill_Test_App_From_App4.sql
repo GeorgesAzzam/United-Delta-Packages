@@ -1,37 +1,20 @@
-SELECT "CreatedOn", "ProjectName", "Result", "DurationInSeconds"
-FROM "CompilationHistory"
-ORDER BY "CreatedOn" DESC
-LIMIT 15;
+Why is it empty on your test application?
 
-"2026-12-22 07:20:40.62848"	"Terrasoft.Configuration.ODataEntities.csproj"	true	14
-"2026-12-22 07:19:30.603999"	"UsrRTB_OnBoarding.csproj"	true	22
-"2026-12-22 07:19:08.334503"	"CrtFinservAppMgmtAI.csproj"	true	7
-"2026-12-22 07:19:06.860659"	"CrtFinservSalesMgmtInMarketing.csproj"	true	5
-"2026-12-22 07:19:06.789748"	"CrtFinservAppPrms.csproj"	true	5
-"2026-12-22 07:19:01.075161"	"CrtFinservAppMgmt.csproj"	true	6
-"2026-12-22 07:18:59.922842"	"CrtFinservSalesMgmt.csproj"	true	5
-"2026-12-22 07:18:54.338635"	"CrtPipelineMovementInLeadOppMgmt.csproj"	true	6
-"2026-12-22 07:18:53.729081"	"CrtFinservSalesAndServiceApp.csproj"	true	6
-"2026-12-22 07:18:53.700535"	"CrtFinservAppMgmtObjMdl.csproj"	true	6
-"2026-12-22 07:18:53.537081"	"CrtFinservAccMgmtAI.csproj"	true	5
-"2026-12-22 07:18:53.510154"	"CrtFinservSalesMgmtObjMdl.csproj"	true	5
-"2026-12-22 07:18:47.620515"	"CrtEngagementInBulkEmail.csproj"	true	8
-"2026-12-22 07:18:47.214482"	"CrtMeddpiccInLeadOppMgmt.csproj"	true	8
-"2026-12-22 07:18:46.935092"	"CrtFinservLead.csproj"	true	7
+The most likely reasons, in order:
+1. The category was set in the wrong place. It must be the Card category field in the Debit card block, next to "Issue debit card", under Application parameters. The old "Card Categories" product parameter you removed from the product isn't used by any integration.
+2. Issue debit card was switched to Yes after a category was chosen. The page then clears the "N/A" category on purpose, so a real one must be picked again.
+3. The product isn't Current Account or Salary Account. The Debit card block, including Card category, only shows for those two products. The validation still runs anyway.
 
+Check it with this query. Change 9 to your application number:
+SELECT f."Number", p."Name" AS product, f."UsrIssueDebitCard",
+       (SELECT "Name" FROM "BankCardCategory" WHERE "Id" = f."UsrCardCategoryId") AS card_category,
+       (SELECT "Name" FROM "UsrCustomerSubtype" WHERE "Id" = f."UsrCustomerSubtypeId") AS subtype
+FROM "FinApplication" f
+LEFT JOIN "Product" p ON p."Id" = f."ProductId"
+WHERE split_part(f."Number", ' /', 1) = '9';
+If UsrCustomerSubtype gives an error, remove that line. The rest still works.
 
-2. If any row shows Result = false, see the errors. Copy the error text and send it to me:
-SELECT "CreatedOn", "ProjectName", "ErrorsWarnings"
-FROM "CompilationHistory"
-WHERE "Result" = false
-ORDER BY "CreatedOn" DESC
-LIMIT 5;
-return emtpu
+Fix
 
-3. Optional: is anything still waiting to compile? This should return 0 rows. Rows mean those schemas need a compile:
-SELECT s."Name", p."Name" AS package
-FROM "SysSchema" s JOIN "SysPackage" p ON p."Id" = s."SysPackageId"
-WHERE p."Name" IN ('UsrRTB', 'UsrRTB_INT', 'UsrRTB_OnBoarding')
-  AND s."IsChanged" = true;
-
-  return emtpu
+- On the page: open the application, go to the Debit card block, choose Card category (Visa Classic, Gold or Platinum), save, and move to Ready for settlement again.
+- Merchant: the category should fill itself with Visa Platinum (locked). If it's empty on a merchant, send me the query result, because that rule should have done it.
